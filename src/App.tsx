@@ -24,6 +24,7 @@ import {
 } from './types/finance';
 import { getCurrentMonthKey } from './utils/date';
 import { buildDemoDataset } from './utils/demoData';
+import { generateId } from './utils/id';
 import { evaluateBudgetNotifications } from './utils/notifications';
 import {
   clearAllStoredFinanceData,
@@ -191,7 +192,7 @@ export default function App() {
       showToast('Transaction updated.');
     } else {
       const created: Transaction = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         ...data,
         createdAt: nowISO,
         updatedAt: nowISO,
@@ -239,7 +240,7 @@ export default function App() {
       showToast('Budget updated.');
     } else {
       const created: Budget = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         category: data.category,
         budgetAmount: data.budgetAmount,
         month: data.month,
@@ -279,7 +280,7 @@ export default function App() {
       showToast('Savings goal updated.');
     } else {
       const created: SavingsGoal = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         goalTitle: data.goalTitle,
         targetAmount: data.targetAmount,
         currentAmount: data.currentAmount,

@@ -1,5 +1,6 @@
 import { Budget, SavingsGoal, Transaction } from '../types/finance';
 import { getCurrentMonthKey, parseMonthKey } from './date';
+import { generateId } from './id';
 
 function makeDateISO(monthsAgo: number, day: number): string {
   const now = new Date();
@@ -28,7 +29,7 @@ export function buildDemoDataset(): {
   const transactions: Transaction[] = [
     // Current month
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Monthly Salary',
       amount: 4800,
       type: 'income',
@@ -40,7 +41,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'UI Design Retainer',
       amount: 950,
       type: 'income',
@@ -52,7 +53,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Apartment Rent & Utilities',
       amount: 1450,
       type: 'expense',
@@ -64,7 +65,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Whole Foods Market',
       amount: 148.6,
       type: 'expense',
@@ -76,7 +77,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Metro Transit Pass',
       amount: 76,
       type: 'expense',
@@ -88,7 +89,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Running Shoes',
       amount: 135,
       type: 'expense',
@@ -100,7 +101,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Coffee & Lunch',
       amount: 34.5,
       type: 'expense',
@@ -112,7 +113,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Online Web Course',
       amount: 89,
       type: 'expense',
@@ -124,7 +125,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Pharmacy & Checkup',
       amount: 62,
       type: 'expense',
@@ -138,7 +139,7 @@ export function buildDemoDataset(): {
 
     // 1 month ago
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Monthly Salary',
       amount: 4800,
       type: 'income',
@@ -150,7 +151,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Dividend Payout',
       amount: 210,
       type: 'income',
@@ -162,7 +163,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Apartment Rent & Utilities',
       amount: 1420,
       type: 'expense',
@@ -174,7 +175,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Groceries & Dining',
       amount: 420,
       type: 'expense',
@@ -186,7 +187,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Weekend Rail Trip',
       amount: 240,
       type: 'expense',
@@ -198,7 +199,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Cinema & Streaming',
       amount: 75,
       type: 'expense',
@@ -212,7 +213,7 @@ export function buildDemoDataset(): {
 
     // 2 months ago
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Monthly Salary',
       amount: 4650,
       type: 'income',
@@ -224,7 +225,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Apartment Rent & Utilities',
       amount: 1410,
       type: 'expense',
@@ -236,7 +237,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Groceries & Restaurants',
       amount: 390,
       type: 'expense',
@@ -248,7 +249,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Fuel & Rideshare',
       amount: 145,
       type: 'expense',
@@ -262,7 +263,7 @@ export function buildDemoDataset(): {
 
     // 3 months ago
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Monthly Salary',
       amount: 4650,
       type: 'income',
@@ -274,7 +275,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Rent & Electricity',
       amount: 1395,
       type: 'expense',
@@ -286,7 +287,7 @@ export function buildDemoDataset(): {
       updatedAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       title: 'Wardrobe Refresh',
       amount: 310,
       type: 'expense',
@@ -300,16 +301,16 @@ export function buildDemoDataset(): {
   ];
 
   const budgets: Budget[] = [
-    { id: crypto.randomUUID(), category: null, budgetAmount: 2800, month: currentMonth, createdAt: nowISO },
-    { id: crypto.randomUUID(), category: 'foodAndDining', budgetAmount: 450, month: currentMonth, createdAt: nowISO },
-    { id: crypto.randomUUID(), category: 'billsAndUtilities', budgetAmount: 1500, month: currentMonth, createdAt: nowISO },
-    { id: crypto.randomUUID(), category: 'shopping', budgetAmount: 250, month: currentMonth, createdAt: nowISO },
-    { id: crypto.randomUUID(), category: 'transportation', budgetAmount: 150, month: currentMonth, createdAt: nowISO },
+    { id: generateId(), category: null, budgetAmount: 2800, month: currentMonth, createdAt: nowISO },
+    { id: generateId(), category: 'foodAndDining', budgetAmount: 450, month: currentMonth, createdAt: nowISO },
+    { id: generateId(), category: 'billsAndUtilities', budgetAmount: 1500, month: currentMonth, createdAt: nowISO },
+    { id: generateId(), category: 'shopping', budgetAmount: 250, month: currentMonth, createdAt: nowISO },
+    { id: generateId(), category: 'transportation', budgetAmount: 150, month: currentMonth, createdAt: nowISO },
   ];
 
   const goals: SavingsGoal[] = [
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       goalTitle: 'New Laptop',
       targetAmount: 1200,
       currentAmount: 450,
@@ -317,7 +318,7 @@ export function buildDemoDataset(): {
       createdAt: nowISO,
     },
     {
-      id: crypto.randomUUID(),
+      id: generateId(),
       goalTitle: 'Emergency Fund',
       targetAmount: 10000,
       currentAmount: 6400,
