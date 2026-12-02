@@ -202,10 +202,12 @@ struct TransactionFormView: View {
         do {
             try modelContext.save()
             if type == .expense {
+                let latestTransactions = (try? modelContext.fetch(FetchDescriptor<Transaction>())) ?? allTransactions
+                let latestBudgets = (try? modelContext.fetch(FetchDescriptor<Budget>())) ?? allBudgets
                 Task {
                     await NotificationManager.shared.evaluateBudgetAlerts(
-                        budgets: allBudgets,
-                        transactions: allTransactions,
+                        budgets: latestBudgets,
+                        transactions: latestTransactions,
                         settings: settings
                     )
                 }
